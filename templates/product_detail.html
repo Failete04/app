@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<style>
+  .btn-close {
+    display: flex;
+    width: 5vw;
+    height: 3vh;
+    margin-left: 1vw;
+    content: "Cerrar";
+    font-size: 1vh;
+  }
+</style>
+<div class="container py-5">
+
+  <!-- Mensajes flash -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show">
+        {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert">cerrar</button>
+      </div>
+    {% endfor %}
+  {% endwith %}
+
+  <!-- ═══════════════════════════════════════
+       SECCIÓN PRINCIPAL: imágenes + info
+  ══════════════════════════════════════════ -->
+  <div class="row g-5 mb-5">
+
+    <!-- Galería de imágenes -->
+    <div class="col-lg-6">
+      {% if product.images %}
+
+        <!-- Imagen principal -->
+        <div class="rounded-3 overflow-hidden border mb-3 bg-light">
+  <img id="main-image"
+       src="{{ url_for('static', filename='uploads/products/' ~ product.images[0].filename) }}"
+       alt="{{ product.name }}"
+       style="width:100%;height:auto;display:block;transition:opacity .2s">
+</div>
+
+        <!-- Miniaturas -->
+        {% if product.images|length > 1 %}
+        <div class="d-flex gap-2 flex-wrap">
+          {% for img in product.images %}
+          <img src="{{ url_for('static', filename='uploads/products/' ~ img.filename) }}"
+               alt="Vista {{ loop.index }}"
+               class="thumbnail-img rounded-2 border {% if loop.first %}border-primary{% endif %}"
+               style="width:72px;height:72px;object-fit:cover;cursor:pointer;opacity:{% if loop.first %}1{% else %}0.55{% endif %};transition:opacity .15s"
+               onclick="setMainImage(this)">
+          {% endfor %}
+        </div>
+        {% endif %}
+
+      {% else %}
+        <div class="rounded-3 border bg-light d-flex align-items-center justify-content-center"
+             style="height:420px;font-size:5rem">📦</div>
+      {% endif %}
+    </div>
+
+    <!-- Información del producto -->
+    <div class="col-lg-6 d-flex flex-column">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="mb-2">
+        <ol class="breadcrumb small">
+          <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Inicio</a></li>
+          <li class="breadcrumb-item"><a href="{{ url_for('products.search') }}">Productos</a></li>
+          <li class="breadcrumb-item active">{{ product.name }}</li>
+        </ol>
+      </nav>
+
+      <!-- Nombre -->
+      <h1 class="fw-bold mb-2">{{ product.name }}</h1>
+
+      <!-- Rating resumen -->
+      {% if avg_rating %}
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <div class="text-warning fs-5">
+          {% for i in range(1, 6) %}
+            {% if i <= avg_rating|int %}★{% elif avg_rating - i > -1 %}½{% else %}☆{% endif %}
+          {% endfor %}
+        </div>
+        <span class="fw-semibold">{{ avg_rating }}</span>
+        <span class="text-muted small">({{ reviews|length }} opinión{% if reviews|length != 1 %}es{% endif %})</span>
+      </div>
+      {% endif %}
+
+      <!-- Disponibilidad -->
+      <div class="mb-3">
+        {% if product.available %}
+          <span class="badge bg-success-subtle text-success border border-success-subtle fs-6 px-3 py-2">
+            ✓ En stock
+          </span>
+        {% else %}
+          <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fs-6 px-3 py-2">
+            ✗ No disponible
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- Precio -->
+      <div class="display-5 fw-bold text-primary mb-3">
+        {{ "%.2f"|format(product.price) }} €
+      </div>
+
+      <!-- Descripción -->
+      <p class="text-muted lh-lg mb-4">{{ product.description }}</p>
+
+      <!-- Características -->
+      {% set feats = product.get_features() %}
+      {% if feats %}
+      <ul class="list-unstyled mb-4">
+        {% for feat in feats %}
+        <li class="mb-1">
+          <span class="text-success fw-bold me-2">✓</span>{{ feat }}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <!-- Botón comprar (no funcional) -->
+      <div class="mt-auto d-flex gap-3 flex-wrap">
+        {% if product.available %}
+        <button class="btn btn-primary btn-lg px-5 flex-grow-1 "
+                onclick="showBuyToast()">
+          🛒 Añadir al carrito
+        </button>
+        <button class="btn btn-outline-primary btn-lg"
+                onclick="showBuyToast()">
+          ⚡ Comprar ahora
+        </button>
+        {% else %}
+        <button class="btn btn-secondary btn-lg px-5 flex-grow-1" disabled>
+          No disponible
+        </button>
+        {% endif %}
+      </div>
+
+    </div>
+  </div><!-- /row principal -->
+
+
+  <!-- ═══════════════════════════════════════
+       SECCIÓN DE RESEÑAS
+  ══════════════════════════════════════════ -->
+  <hr class="my-5">
+
+  <div class="row g-5">
+
+    <!-- Lista de reseñas -->
+    <div class="col-lg-7">
+      <h2 class="h4 fw-bold mb-4">
+        💬 Opiniones
+        {% if reviews %}
+          <span class="badge bg-secondary ms-1">{{ reviews|length }}</span>
+        {% endif %}
+      </h2>
+
+      {% if reviews %}
+        {% for r in reviews %}
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <div>
+                <span class="fw-semibold">{{ r.username }}</span>
+                <span class="text-warning ms-2">
+                  {% for i in range(1, 6) %}
+                    {% if i <= r.rating %}★{% else %}☆{% endif %}
+                  {% endfor %}
+                </span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <small class="text-muted">
+                  {{ r.created_at.strftime('%d/%m/%Y') if r.created_at else '' }}
+                </small>
+                <!-- Borrar (autor o admin) -->
+                {% if current_user.id == r.user_id or current_user.is_admin %}
+                <form method="POST"
+                      action="{{ url_for('products.delete_review', product_id=product.id, review_id=r.id) }}"
+                      onsubmit="return confirm('¿Eliminar esta reseña?')">
+                  <button type="submit" id="eliminar" class="btn btn-sm btn-link text-danger p-0" >eliminar reseña
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </form>
+                {% endif %}
+              </div>
+            </div>
+            <p class="mb-0 text-muted">{{ r.comment }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="text-center py-4 text-muted">
+          <div style="font-size:3rem">💭</div>
+          <p class="mt-2">Aún no hay opiniones. ¡Sé el primero!</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Formulario nueva reseña -->
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm sticky-top" style="top:1.5rem">
+        <div class="card-body p-4">
+
+          {% if user_review %}
+            <!-- Ya dejó reseña -->
+            <h3 class="h5 fw-bold mb-1">Tu reseña</h3>
+            <p class="text-muted small mb-3">Ya has valorado este producto.</p>
+            <div class="text-warning fs-4 mb-1">
+              {% for i in range(1, 6) %}
+                {% if i <= user_review.rating %}★{% else %}☆{% endif %}
+              {% endfor %}
+            </div>
+            <p class="text-muted">{{ user_review.comment }}</p>
+
+          {% else %}
+            <h3 class="h5 fw-bold mb-3">✍️ Deja tu opinión</h3>
+
+            <form method="POST"
+                  action="{{ url_for('products.add_review', product_id=product.id) }}"
+                  novalidate>
+
+              <!-- Selección de estrellas -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Valoración</label>
+                <div class="star-selector d-flex gap-1 fs-2" id="star-selector">
+                  {% for i in range(1, 6) %}
+                  <span class="star text-muted" data-value="{{ i }}"
+                        style="cursor:pointer;transition:color .1s">☆</span>
+                  {% endfor %}
+                </div>
+                <input type="hidden" name="rating" id="rating-input" value="0">
+                <div class="form-text">Haz clic en las estrellas para valorar.</div>
+              </div>
+
+              <!-- Comentario -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold" for="comment">Comentario</label>
+                <textarea id="comment" name="comment" class="form-control" rows="4"
+                          placeholder="Cuéntanos tu experiencia con el producto…"
+                          required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                Publicar reseña
+              </button>
+            </form>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /row reseñas -->
+</div><!-- /container -->
+
+
+<!-- Toast "carrito" no funcional 
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="buyToast" class="toast align-items-center text-bg-success border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold">
+        🛒 ¡Producto añadido al carrito!
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto"
+              data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>-->
+
+
+<script>
+/* ── Galería de imágenes ── */
+function setMainImage(thumb) {
+  document.querySelectorAll('.thumbnail-img').forEach(t => {
+    t.style.opacity = '0.55';
+    t.classList.remove('border-primary');
+    t.classList.add('border');
+  });
+  thumb.style.opacity = '1';
+  thumb.classList.add('border-primary');
+
+  const main = document.getElementById('main-image');
+  main.style.opacity = '0';
+  setTimeout(() => {
+    main.src = thumb.src;
+    main.style.opacity = '1';
+  }, 150);
+}
+
+/* ── Selector de estrellas ── */
+const stars = document.querySelectorAll('.star');
+const ratingInput = document.getElementById('rating-input');
+
+stars.forEach(star => {
+  star.addEventListener('mouseover', () => highlightStars(star.dataset.value));
+  star.addEventListener('mouseout',  () => highlightStars(ratingInput.value));
+  star.addEventListener('click', () => {
+    ratingInput.value = star.dataset.value;
+    highlightStars(star.dataset.value);
+  });
+});
+
+function highlightStars(value) {
+  stars.forEach(s => {
+    s.textContent = parseInt(s.dataset.value) <= parseInt(value) ? '★' : '☆';
+    s.style.color  = parseInt(s.dataset.value) <= parseInt(value) ? '#f59e0b' : '#6b7280';
+  });
+}
+
+/* ── Toast carrito ── */
+function showBuyToast() {
+  const toast = new bootstrap.Toast(document.getElementById('buyToast'), { delay: 3000 });
+  toast.show();
+}
+</script>
+{% endblock %}

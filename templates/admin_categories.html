@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Gestión de Categorías{% endblock %}
+
+{% block content %}
+
+<style>
+  .btn-close {
+    display: flex;
+    width: 5vw;
+    height: 3vh;
+    margin-left: 1vw;
+    content: "Cerrar";
+    font-size: 1vh;
+  }
+  
+</style>
+<div class="container-fluid px-4 py-4" style="max-width:780px">
+
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('admin') }}">Admin</a></li>
+      <li class="breadcrumb-item active">Categorías</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0">🏷️ Categorías de productos</h1>
+    <a href="{{ url_for('products.admin_products') }}" class="btn btn-outline-secondary btn-sm">
+      ← Volver a productos
+    </a>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show">
+        {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert">cerrar</button>
+      </div>
+    {% endfor %}
+  {% endwith %}
+
+  <!-- Formulario añadir -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header">➕ Nueva categoría</div>
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('products.add_category') }}"
+            style="display:flex; gap:10px; align-items:center;">
+        <input type="text" name="name" class="form-control"
+               placeholder="Ej: Camisetas, Pantalones…" required
+               style="max-width:400px;">
+        <button type="submit" class="btn btn-primary"
+                style="white-space:nowrap; flex-shrink:0;">Añadir</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lista de categorías -->
+  {% if categories %}
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th style="text-align:center;">Productos</th>
+            <th style="text-align:right;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cat in categories %}
+          <tr>
+            <td id="row-{{ cat.id }}">
+              <span class="cat-name-text">{{ cat.name }}</span>
+
+              <!-- Formulario editar (oculto) -->
+              <form method="POST"
+                    action="{{ url_for('products.edit_category', cat_id=cat.id) }}"
+                    class="d-none"
+                    id="edit-form-{{ cat.id }}"
+                    style="display:none; gap:6px; align-items:center; margin-top:6px;">
+                <input type="text" name="name"
+                       id="edit-input-{{ cat.id }}"
+                       value="{{ cat.name }}"
+                       style="width:220px; display:inline-block;">
+                <button type="submit" class="btn btn-sm"
+                        style="border-color:#00ff88; color:#00ff88; box-shadow:0 0 8px #00ff88;">
+                  ✓
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary"
+                        onclick="toggleEdit({{ cat.id }}, '{{ cat.name }}')">
+                  ✕
+                </button>
+              </form>
+            </td>
+
+            <td style="text-align:center;">
+              <span class="badge bg-secondary">{{ cat.products|length }}</span>
+            </td>
+
+            <td style="text-align:right; white-space:nowrap;">
+              <!-- Botón editar -->
+              <button class="btn btn-sm edit-btn-{{ cat.id }}"
+                      style="border-color:var(--neon-cyan); color:var(--neon-cyan);"
+                      onclick="toggleEdit({{ cat.id }}, '{{ cat.name }}')">
+                ✎
+              </button>
+
+              <!-- Eliminar -->
+              {% if cat.products|length == 0 %}
+              <form method="POST"
+                    action="{{ url_for('products.delete_category', cat_id=cat.id) }}"
+                    style="display:inline;"
+                    onsubmit="return confirm('¿Eliminar la categoría «{{ cat.name }}»?')">
+                <button type="submit" class="btn btn-sm btn-outline-danger">🗑</button>
+              </form>
+              {% else %}
+              <button class="btn btn-sm btn-outline-danger" disabled
+                      title="Tiene productos asignados">🗑</button>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% else %}
+  <div style="text-align:center; padding:60px 20px; color:var(--text-secondary);">
+    <div style="font-size:3rem">🏷️</div>
+    <p class="mt-2">No hay categorías todavía. Añade la primera arriba.</p>
+  </div>
+  {% endif %}
+
+</div>
+
+<script>
+function toggleEdit(id, originalName) {
+  const form    = document.getElementById(`edit-form-${id}`);
+  const nameEl  = document.querySelector(`#row-${id} .cat-name-text`);
+  const editBtn = document.querySelector(`.edit-btn-${id}`);
+
+  const isHidden = form.style.display === 'none' || form.style.display === '';
+
+  if (isHidden) {
+    form.style.display    = 'flex';
+    nameEl.style.display  = 'none';
+    editBtn.style.display = 'none';
+    document.getElementById(`edit-input-${id}`).focus();
+  } else {
+    form.style.display    = 'none';
+    nameEl.style.display  = '';
+    editBtn.style.display = '';
+    document.getElementById(`edit-input-${id}`).value = originalName;
+  }
+}
+</script>
+{% endblock %}

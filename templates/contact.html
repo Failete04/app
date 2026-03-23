@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Aseguramos que el contenedor principal no limite el formulario */
+    .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+    .dbody.contact-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 150px); /* Altura total menos header y footer */
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    .login.contact-form {
+        width: 480px;
+        max-width: 100%;
+        margin: 0 auto;
+        background: rgba(10, 15, 25, 0.9);
+        backdrop-filter: blur(12px);
+        border: 2px solid var(--neon-cyan);
+        border-radius: 24px;
+        padding: 40px 30px;
+        box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    /* Ajustes para inputs */
+    .login.contact-form input,
+    .login.contact-form textarea,
+    .login.contact-form button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .login.contact-form textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+    /* Etiqueta del file input */
+    .login.contact-form .file-label {
+        color: var(--neon-cyan);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+        display: block;
+    }
+    /* Estilo para el mensaje flash */
+    .login.contact-form .neon-message {
+        color: var(--neon-cyan);
+        font-size: 0.9rem;
+        text-align: center;
+        margin-top: 10px;
+        text-shadow: 0 0 5px var(--neon-cyan);
+    }
+</style>
+
+<div class="dbody contact-page">
+    <form action="/send-message" method="POST" enctype="multipart/form-data" class="login contact-form">
+        <img src="/static/media/3zEx.png" class="iconuser" alt="logo">
+        <h1 class="tittle"><span class="neon">SOPORTE </span>3zEx</h1>
+        <p class="text-muted">Terminal de comunicación directa</p>
+
+        <input type="text" name="titulo" class="form-control" placeholder="ASUNTO" required>
+
+        <textarea name="desarrollo" class="form-control" placeholder="MENSAJE..." required></textarea>
+
+        <div class="text-start w-100">
+            <label class="file-label">ADJUNTAR EVIDENCIA:</label>
+            <input type="file" name="evidencia" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary">TRANSMITIR</button>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <p class="neon-message">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </form>
+</div>
+{% endblock %}

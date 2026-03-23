@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}3zEx{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='media/3zEx.png') }}">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="maintop">
+        <div class="icon1">
+            <img src="/static/media/3zEx.png" alt="Logo" style="width: 40px; filter: drop-shadow(0 0 5px var(--neon-cyan));">
+        </div>
+        <H1><b>3z<span class="neon">Ex</span></b></H1>
+        <nav>
+            <a href="/"><button class="nav-btn">Index</button></a>
+            <a href="/contact"><button class="nav-btn">Soporte</button></a>
+            <a href="/profile"><button class="nav-btn">Perfil</button></a>
+            {% if current_user.is_admin %}
+                <a href="/admin"><button class="nav-btn" style="border-color: var(--neon-magenta) !important; color: var(--neon-magenta) !important;">Admin</button></a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="cookie-banner" style="display: none; position: fixed; bottom: 20px; right: 20px; width: 300px; background: rgba(5, 5, 10, 0.95); border: 1px solid var(--neon-magenta); padding: 20px; z-index: 9999; box-shadow: 0 0 15px rgba(255, 0, 255, 0.4); border-radius: 10px;">
+        <h3 style="font-size: 1rem; color: var(--neon-magenta); margin-top: 0;">BIO_TRACKING</h3>
+        <p style="font-size: 0.8rem;">Acepta el uso de cookies para sincronizar tu red neuronal.</p>
+        <button onclick="acceptCookies()" style="width: 100%; border-color: var(--neon-magenta) !important; color: var(--neon-magenta) !important;">ACEPTAR</button>
+    </div>
+
+    <script>
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+        window.onload = function() {
+            if (!localStorage.getItem('cookiesAccepted')) {
+                document.getElementById('cookie-banner').style.display = 'block';
+            }
+        }
+    </script>
+    <script>
+  function adjustBodyPadding() {
+    const header = document.querySelector('.maintop');
+    if (header) {
+      document.body.style.paddingTop = header.offsetHeight + 'px';
+    }
+  }
+  adjustBodyPadding();
+  window.addEventListener('resize', adjustBodyPadding);
+</script>
+</body>
+</html>

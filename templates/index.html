@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html class="index">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="/static/media/3zEx.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <title>3zEx</title>
+</head>
+<body class="index">
+    
+    <header class="maintop">
+        <div class="icon1">
+            <img src="/static/media/3zEx.png" alt="Logo" class="icon64">
+        </div>
+       
+        <H1><b>3z<span class="neon">Ex</span></b></H1>
+        
+        <nav>
+            <a href="/profile"><button class="nav-btn">Perfil</button></a>
+            {% if current_user.is_authenticated %}
+                <a href="/logout"><button class="nav-btn">Logout</button></a>
+            {% endif %}
+
+            {% if current_user.is_admin %}
+                <a href="/admin/products"><button class="nav-btn">Admin Panel</button></a>
+            {% endif %}
+            
+            <div class="search">
+                <form action="{{ url_for('products.search') }}" method="GET" class="d-flex gap-2" role="search">
+                    <input type="search" name="q" class="form-control search-input" placeholder="Buscar…" aria-label="Buscar productos">
+                    <button type="submit" class="btn btn-primary nav-btn" style="width:auto;">
+                        <!--<i class="bi bi-search"></i>--> Buscar
+                    </button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <div class="dbody">
+        {% if categories_data %}
+            {% for category in categories_data[:5] %}
+            <section>
+                <h1 class="tittle neon" id="cat-{{ category.id }}">{{ category.name }}</h1>
+                
+                <div class="product-grid">
+                    {% for product in category.random_products %}
+                    <article>
+                        {% if product.images %}
+                            <img src="{{ url_for('static', filename='uploads/products/' ~ product.images[0].filename) }}" alt="{{ product.name }}" style="width:100%; height:150px; object-fit:cover; border-radius:4px; margin-bottom:10px;">
+                        {% endif %}
+                        <h2 class="tittle" style="font-size: 1.2rem;">{{ product.name }}</h2>
+                        <p class="normaltext">{{ "%.2f"|format(product.price) }} €</p>
+                        <a href="/product/{{ product.id }}"><button class="nav-btn" style="width:100%; margin-top:10px;">Ver más</button></a>
+                    </article>
+                    {% else %}
+                        <p class="normaltext">Sistemas escaneando... No hay productos en este sector.</p>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endfor %}
+        {% else %}
+            <section>
+                <h1 class="tittle neon">Cargando Red...</h1>
+                <article>
+                    <p class="normaltext">Esperando conexión de datos del servidor central.</p>
+                </article>
+            </section>
+        {% endif %}
+    </div>
+    
+    <footer>
+        <div class="footer-content" style="display:flex; gap:10px;">
+            <a href="/Terms"><button class="ft-btn">Terminos</button></a>
+            <a href="/contact"><button class="nav-btn">Soporte</button></a>
+            
+        </div>
+    </footer>
+
+</body>
+</html>

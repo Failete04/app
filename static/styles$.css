@@ -1,0 +1,530 @@
+
+
+/* ============================================
+responsive on high res
+============================================ */
+@media (min-height: 1200px) { 
+   
+   header {
+    height: 0% !important;
+   }
+      .ft-btn {
+    height: 50px !important;
+    width: 100px !important;
+  }
+   .nav-btn {
+    height: 50px !important;
+    width: 100px !important;
+   }
+   .dbody {
+    margin-top: 10vw !important;
+   }
+   button {
+    font-size: 20px !important;
+   }
+    .nav-btn .button-title {
+  font-size: 20px !important;
+  
+
+}
+.nav-btn .button-subtitle {
+    font-size: 20px !important;
+  }
+ .ft-btn .button-title {
+  font-size: 20px !important;
+ }
+.ft-btn .button-subtitle {
+    font-size: 20px !important;
+  }
+  .dbody {
+    margin-top: -5vw !important;
+  } 
+}
+
+
+/* change the body back size */
+html, body {
+    margin: 0;
+    
+ 
+ 
+}
+
+/* ============================================
+body
+============================================ */
+/* body style */
+body {
+    text-align: center;
+   
+    background-repeat: no-repeat;
+    background-size: 200% 205%;
+    background-attachment: scroll; 
+      margin-top: 15vw;
+}
+
+/* ============================================
+background
+============================================ */
+html {
+   background-color: #0f0f0f;
+   background-repeat: no-repeat;
+    background-size: 200% 205%;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+
+
+
+
+/* ============================================================
+button on nav
+index.html 
+============================================================ */
+.nav-btn {
+  width: 80px;       
+  height: 40px;      
+  padding: 0;         
+  margin: 0 auto;    
+  border: cyan solid 2px; 
+  border-radius: 10px;
+  background-color: #07060a;
+  
+  align-items: center;  
+  justify-content: center;
+  text-decoration: none; 
+  color: cyan;         
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px;       
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box; 
+  overflow: hidden;      
+  margin-top: auto;
+  
+}
+
+
+.nav-btn:hover {
+  background-color: cyan;
+  color: #07060a;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+
+.nav-btn .button-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 4px;
+}
+
+.nav-btn .button-title {
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.1;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 90%; 
+}
+
+.nav-btn .button-subtitle {
+  font-size: 8px;
+  line-height: 1;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 90%; 
+}
+
+
+.nav-btn.single-line {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.nav-btn.single-line .button-content {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.nav-btn.with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.nav-btn.with-icon i {
+  font-size: 14px;
+}
+
+
+
+
+/* ============================================
+button on the footer
+index.html
+============================================ */
+.ft-btn {
+  width: 48px;       
+  height: 24px;      
+  padding: 0;         
+  margin: 0 auto;    
+  border: cyan solid 2px; 
+  border-radius: 10px;
+  background-color: #07060a;
+  
+  align-items: center;  
+  justify-content: center;
+  text-decoration: none; 
+  color: cyan;         
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px;       
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box; 
+  overflow: hidden;      
+  
+}
+
+
+.ft-btn:hover {
+  background-color: cyan;
+  color: #07060a;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+
+.ft-btn .button-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 4px;
+}
+
+.ft-btn .button-title {
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.1;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 90%; 
+}
+
+.ft-btn .button-subtitle {
+  font-size: 8px;
+  line-height: 1;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 90%; 
+}
+
+
+.ft-btn.single-line {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.ft-btn.single-line .button-content {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.ft-btn.with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ft-btn.with-icon i {
+  font-size: 14px;
+}
+
+
+
+  
+
+
+.neon {
+  color: aqua;
+  font-family: Arial, Helvetica, sans-serif;
+}
+header {
+  padding-bottom: 10vw;
+  /*border-bottom: white 2px solid;*/
+  position: fixed;
+  width: 100vw;
+  height: 60px;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  background: linear-gradient(to top, black -20%, #003a91 50%, #45008a 100%);
+}
+
+/* ============================================
+screen on max height 600px locks header and footer and reduce then
+button size reduced
+============================================ */
+
+@media (max-height: 600px) {
+header {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  height: 10vw;
+
+}
+.nav-btn {
+  height: 18px;
+  width: 36px;
+  font-size: 5px;
+}
+footer {
+  position: static !important;
+  height: 20vw;
+  bottom: 0;
+  left: 0;
+
+}
+.dbody {
+  margin-top: 20vw;
+}
+}
+/* ============================================
+ultrawide
+============================================ */
+@media  (orientation: landscape) and (min-aspect-ratio: 21/9) {
+  header {
+    height: 5vw !important;
+  }
+  footer {
+    height: 10vw !important;
+  }
+  .ft-btn {
+    height: 50px !important;
+    width: 100px !important;
+  }
+   .nav-btn {
+    height: 50px !important;
+    width: 100px !important;
+   }
+   .dbody {
+    margin-top: 10vw !important;
+   }
+   button {
+    font-size: 20px !important;
+   }
+    .nav-btn .button-title {
+  font-size: 20px !important;
+  
+
+}
+.nav-btn .button-subtitle {
+    font-size: 20px !important;
+  }
+ .ft-btn .button-title {
+  font-size: 20px !important;
+ }
+.ft-btn .button-subtitle {
+    font-size: 20px !important;
+  }
+  #search-submit {
+  font-size: large !important;
+  padding: 5px !important;
+}
+
+.search-input {
+  
+  
+    font-size: large !important;
+    padding: 5px !important;
+    
+  }
+}
+  
+
+
+  
+
+
+/* ============================================
+texts format
+============================================ */
+
+.tittle {
+  color: #f0f0f0;
+  font-family: 'Times New Roman', Times, serif !important;
+  
+}
+
+.normaltext {
+  color: #f0f0f0;
+  font-size: xx-large;
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+/* ============================================
+footer
+============================================ */
+
+footer {
+  background-color: #202020;
+  position: fixed;
+  text-align: center;
+  width: 100vw;
+  border-top: white 2px solid;
+  padding-top: 0,5vw;
+  bottom: 0;
+  left: 0   ;
+  height: 80px;
+  padding-bottom: 20px;
+}
+
+
+
+
+
+
+/* ============================================
+mobile
+============================================ */
+
+@media (orientation: portrait) {
+  header {
+    height: 30vw !important;
+  }
+  .dbody {
+    margin-top: 40vw !important;
+  }
+  html {
+    font-size: xx-large;
+  }
+  .nav-btn {
+    height: 100px !important;
+    width: 200px !important;
+    font-size: 30px !important;
+    border-radius: 400px !important;
+  }
+  .nav-btn .button-title {
+  font-size: 30px !important;
+  
+
+}
+  .nav-btn .button-subtitle {
+    font-size: 30px !important;
+  }
+ .ft-btn .button-title {
+    font-size: 30px !important;
+  }
+  .ft-btn .button-subtitle {
+    font-size: 30px !important;
+  }
+  .ft-btn {
+  height: 50px !important;
+  width: 100px !important;
+  border-radius: 20px;
+  }
+  footer {
+    height: 20vw !important;
+  }
+#search-submit {
+  font-size: large !important;
+  padding: 5px !important;
+}
+
+.search-input {
+  
+  
+    font-size: large !important;
+    padding: 5px !important;
+    
+  }
+}
+
+
+/* ============================================
+searchbox
+============================================ */
+
+.search {
+  align-items: right !important;
+  text-align: right !important;
+  margin-left: 65vw;
+  position: absolute;
+  align-content: right;
+  top: 0 ;
+  margin-top: 2vw;
+ 
+}
+
+#search-submit {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  padding: 10px;
+  border-radius: 15px;
+  color: black;
+  background-color: cyan;
+  font-size: x-large;
+  cursor: pointer;
+}
+
+.search-input {
+  padding: 10px;
+  border-radius: 15px;
+  font-size: x-large;
+  background-color: #202020;
+  color: darkgray;
+}
+
+/*.search-icon {
+  height: 64px;
+  width: 64px;
+  bottom: 20px
+} */
+/* ============================================
+icons
+============================================ */
+.icon64 {
+  text-align: left !important;
+  align-items: left !important;
+  left: 0 !important;
+  align-content: left !important;
+  width: 64px;
+  height: 64px; 
+  max-width: 64px;
+  position: absolute;
+  border-radius: 200px;
+}
+.icon1 {
+  text-align: left !important;
+  position: absolute;
+  margin-top: 5vw;
+  margin-left: 5vw;
+}
+
+

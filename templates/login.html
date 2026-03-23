@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="/static/styles.css">
+        <link rel="icon" href="/static/media/3zEx.png">
+        <link rel="stylesheet" href="/static/users.css">
+    </head>
+    <body>
+        
+        <form method="post" class="login">
+            <img src="/static/media/3zEx.png" alt=""  class="iconuser">
+            <H1>Login</H1>
+            <input type="text" name="username" placeholder="Usuario" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit">Entrar</button>
+            {% for message in get_flashed_messages() %}
+            <p>{{ message }}</p>
+            {% endfor %}
+            <p>¿no tienes cuenta?</p>
+            <a href="/register">registrarse</a>
+        </form>
+    </body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Términos de Servicio - CyberStore{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="/static/styles.css">
+
+<header class="maintop">
+    <div class="icon1">
+        <img src="/static/media/3zEx.png" alt="Logo" class="icon64">
+    </div>
+    <H1><b>Legal<span class="neon">_Data</span></b></H1>
+    <nav>
+        <a href="/"><button class="nav-btn">Volver al Nexo</button></a>
+    </nav>
+</header>
+
+<div class="dbody" style="margin-top: 100px; text-align: left; max-width: 900px; margin-left: auto; margin-right: auto;">
+    <section>
+        <h1 class="tittle neon">Protocolos de Usuario</h1>
+        <article style="width: 100%; border-top: 1px solid #00ffff;">
+            <h2 class="tittle">1. Aceptación de Interfaz</h2>
+            <p class="normaltext">Al acceder a CyberStore, el usuario acepta que su huella digital sea procesada según los estándares de la red. No nos hacemos responsables de glitches en el hardware local.</p>
+        </article>
+
+        <article style="width: 100%; margin-top: 20px;">
+            <h2 class="tittle">2. Propiedad Intelectual</h2>
+            <p class="normaltext">Todos los diseños, scripts y códigos de neón son propiedad de la Corporación. Cualquier intento de hacking o replicación será detectado por nuestros ICE.</p>
+        </article>
+
+        <article style="width: 100%; margin-top: 20px;">
+            <h2 class="tittle">3. Transacciones</h2>
+            <p class="normaltext">Los créditos transferidos no son reembolsables una vez que el producto digital ha sido inyectado en su inventario. Asegúrese de que sus bio-sensores estén activos durante el checkout.</p>
+        </article>
+    </section>
+</div>
+
+<footer>
+    <div class="footer-content" style="display:flex; gap:10px;">
+        <a href="/"><button class="ft-btn">Inicio</button></a>
+        <p class="normaltext" style="font-size: 0.8rem; margin: auto;">© 2026 CyberStore - All Rights Reserved</p>
+    </div>
+</footer>
+{% endblock %}
